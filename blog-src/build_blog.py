@@ -1,0 +1,64 @@
+"""Builds blog pages for posts whose date has arrived (Nairobi time), plus blog.html and sitemap.xml.
+Run daily by GitHub Actions. Safe to run any time."""
+import os, sys, json, html
+from datetime import datetime, timezone, timedelta
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from posts import POSTS
+
+SITE = "https://mic3solutionsgroup.com"
+today = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")
+
+HEADER = ('<header><a href="/index.html"><img src="/assets/logo-black.png" alt="Mic3 Solution Group"></a><nav>'
+ '<a href="/index.html">Home</a><a href="/services.html">Services</a><a href="/case-study.html">Case study</a>'
+ '<a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a>'
+ '<a class="btn" href="/book-an-audit.html">Book an audit</a></nav></header>')
+FOOTER = ('<footer><p style="margin:0 0 8px">Contact: <a href="mailto:ronnielihanda@gmail.com" style="color:#bd9479">ronnielihanda@gmail.com</a>'
+ ' &middot; <a href="tel:+254797176466" style="color:#bd9479">+254 797 176 466</a></p>&copy; 2026 Mic3 Solution Group. Registered in Kenya.</footer><script src="/script.js"></script>')
+
+def head(title, desc, url, extra=""):
+    t, d = html.escape(title), html.escape(desc, quote=True)
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">'
+            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
+            f'<link rel="stylesheet" href="/style.css">{extra}</head><body>')
+
+live = [p for p in POSTS if p["date"] <= today]
+live.sort(key=lambda p: p["date"], reverse=True)
+os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
+
+def nice(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
+
+for p in live:
+    url = f'{SITE}/blog/{p["slug"]}.html'
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
+          "datePublished": p["date"], "author": {"@type": "Person", "name": "Hillary Lihanda"},
+          "publisher": {"@type": "Organization", "name": "Mic3 Solution Group", "url": SITE}, "mainEntityOfPage": url}
+    extra = '<script type="application/ld+json">' + json.dumps(ld) + '</script>'
+    body = "".join(f"<p>{html.escape(x)}</p>" for x in p["body"])
+    page = (head(p["title"] + " | Mic3 Solution Group", p["desc"], url, extra) + HEADER +
+        f'<article class="post"><p class="eyebrow" style="color:var(--copper-d)">Blog &middot; {nice(p["date"])}</p><h1>{html.escape(p["title"])}</h1>'
+        f'{body}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit.html">Book an audit</a></p>'
+        f'<p><a href="/blog.html">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
+    open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w").write(page)
+
+cards = "".join(f'<a class="card" href="/blog/{p["slug"]}.html" style="text-decoration:none;color:inherit"><div class="num">{nice(p["date"]).upper()}</div>'
+                f'<h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p></a>' for p in live)
+idx = (head("Blog: workflow automation for growing companies | Mic3 Solution Group",
+            "Practical advice for founders and operations leads on workflow automation, AI with human review, lead response and keeping automations running.",
+            SITE + "/blog.html") + HEADER +
+    '<section class="page"><p class="eyebrow" style="color:var(--copper-d)">Blog</p><h2>Practical automation, without the hype.</h2>'
+    '<p class="lead">Problems growing companies run into with manual work, and how to fix them.</p>'
+    f'<div class="grid">{cards}</div></section>' + FOOTER + '</body></html>')
+open(os.path.join(ROOT, "blog.html"), "w").write(idx)
+
+pages = ["index.html", "services.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
+sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + \
+     "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in pages if os.path.exists(os.path.join(ROOT, u))) + "</urlset>"
+open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "_redirects"), "w").write("/blog-src/* /blog.html 302\n")
+print(f"Today {today}: {len(live)} of {len(POSTS)} posts live")

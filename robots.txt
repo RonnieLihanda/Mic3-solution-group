@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mic3solutionsgroup.com/sitemap.xml

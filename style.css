@@ -88,3 +88,33 @@ img{max-width:100%;height:auto}
 .post .postclose{border-top:1px solid #e5e0db;padding-top:24px;margin-top:34px;font-weight:600}
 .post a{color:var(--copper-d)}
 .post h1{margin-bottom:14px}.post .byline{font-size:15px!important;color:var(--grey)!important;margin:0 0 40px!important;padding-bottom:24px;border-bottom:1px solid #e5e0db}
+
+/* before/after cards */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
+.ba-card{border-radius:28px;padding:36px;display:flex;flex-direction:column}
+.ba-card h3{font-size:26px;letter-spacing:-.015em;margin:0 0 22px}
+.ba-tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.ba-card ol{list-style:none;margin:0 0 26px;padding:0;flex:1}
+.ba-card li{display:flex;gap:14px;align-items:flex-start;padding:0 0 18px;position:relative;font-size:17px;font-weight:600;line-height:1.35}
+.ba-card li b{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ba-card li:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px}
+.ba-card li span{padding-top:4px}
+.ba-result{border-radius:18px;padding:18px 20px;font-size:16px;line-height:1.7}
+.ba-result strong{font-size:22px}
+.ba-before{background:#ece9e5;color:#5b4f47}
+.ba-before .ba-tag{color:#8a7d74}
+.ba-before li b{background:#cfc8c2;color:#5b4f47}.ba-before li::before{background:#cfc8c2}
+.ba-before .ba-result{background:#e0dbd6}
+.ba-after{background:#1d1d1f;color:#f8f7f4}
+.ba-after .ba-tag{color:var(--copper)}
+.ba-after li b{background:var(--copper);color:#1d1d1f}.ba-after li::before{background:#4a4541}
+.ba-after .ba-result{background:#2b2826}.ba-after .ba-result strong{color:var(--copper)}
+@media(max-width:800px){.ba{grid-template-columns:1fr}.ba-card{padding:28px}}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border-radius:20px;box-shadow:0 2px 14px rgba(0,0,0,.05);margin:0 0 12px;padding:0 26px}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;padding:22px 30px 22px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:26px;color:var(--copper-d);font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--grey);margin:0;padding:0 0 22px;font-size:17px}

@@ -11,11 +11,11 @@ from posts import POSTS
 SITE = "https://mic3solutionsgroup.com"
 today = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")
 
-HEADER = ('<header><a href="/index.html"><img src="/assets/logo-black.png" alt="Mic3 Solution Group"></a><nav>'
- '<a href="/index.html">Home</a><a href="/services.html">Services</a><a href="/case-study.html">Case study</a>'
- '<a href="/blog.html">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a>'
- '<a class="btn" href="/book-an-audit.html">Book an audit</a></nav></header>')
-FOOTER = ('<footer><p style="margin:0 0 8px">Contact: <a href="mailto:ronnielihanda@gmail.com" style="color:#bd9479">ronnielihanda@gmail.com</a>'
+HEADER = ('<header><a href="/"><img src="/assets/logo-black.png" alt="Mic3 Solution Group"></a><nav>'
+ '<a href="/">Home</a><a href="/services">Services</a><a href="/case-study">Case study</a>'
+ '<a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a>'
+ '<a class="btn" href="/book-an-audit">Book an audit</a></nav></header>')
+FOOTER = ('<footer><p style="margin:0 0 8px">Contact: <a href="mailto:info@mic3solutionsgroup.com" style="color:#bd9479">info@mic3solutionsgroup.com</a>'
  ' &middot; <a href="tel:+254797176466" style="color:#bd9479">+254 797 176 466</a></p>&copy; 2026 Mic3 Solution Group. Registered in Kenya.</footer><script src="/script.js"></script>')
 
 def head(title, desc, url, extra=""):
@@ -23,7 +23,7 @@ def head(title, desc, url, extra=""):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
-            f'<link rel="stylesheet" href="/style.css">{extra}</head><body>')
+            f'<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/style.css">{extra}</head><body>')
 
 live = [p for p in POSTS if p["date"] <= today]
 live.sort(key=lambda p: p["date"], reverse=True)
@@ -33,7 +33,7 @@ def nice(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
 
 for p in live:
-    url = f'{SITE}/blog/{p["slug"]}.html'
+    url = f'{SITE}/blog/{p["slug"]}'
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
           "datePublished": p["date"], "author": {"@type": "Person", "name": "Hillary Lihanda"},
           "publisher": {"@type": "Organization", "name": "Mic3 Solution Group", "url": SITE}, "mainEntityOfPage": url}
@@ -42,24 +42,24 @@ for p in live:
     page = (head(p["title"] + " | Mic3 Solution Group", p["desc"], url, extra) + HEADER +
         f'<article class="post"><h1>{html.escape(p["title"])}</h1>'
         f'<p class="byline">By Hillary Lihanda, Mic3 Solution Group &nbsp;|&nbsp; {nice(p["date"])}</p>'
-        f'{body}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit.html">Book an audit</a></p>'
-        f'<p><a href="/blog.html">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
+        f'{body}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit">Book an audit</a></p>'
+        f'<p><a href="/blog">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
     open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w").write(page)
 
-cards = "".join(f'<a class="card" href="/blog/{p["slug"]}.html" style="text-decoration:none;color:inherit"><div class="num">{nice(p["date"]).upper()}</div>'
+cards = "".join(f'<a class="card" href="/blog/{p["slug"]}" style="text-decoration:none;color:inherit"><div class="num">{nice(p["date"]).upper()}</div>'
                 f'<h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p></a>' for p in live)
 idx = (head("Blog: workflow automation for growing companies | Mic3 Solution Group",
             "Practical advice for founders and operations leads on workflow automation, AI with human review, lead response and keeping automations running.",
-            SITE + "/blog.html") + HEADER +
-    '<section class="page"><p class="eyebrow" style="color:var(--copper-d)">Blog</p><h2>Practical automation, without the hype.</h2>'
+            SITE + "/blog") + HEADER +
+    '<section class="page"><p class="eyebrow" style="color:var(--copper-d)">Blog</p><h1>Practical automation, without the hype.</h1>'
     '<p class="lead">Problems growing companies run into with manual work, and how to fix them.</p>'
     f'<div class="grid">{cards}</div></section>' + FOOTER + '</body></html>')
 open(os.path.join(ROOT, "blog.html"), "w").write(idx)
 
 pages = ["index.html", "services.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
 sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + \
-     "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in pages if os.path.exists(os.path.join(ROOT, u))) + "</urlset>"
+     "".join(f"<url><loc>{SITE}/{'' if u == 'index.html' else u.removesuffix('.html')}</loc></url>" for u in pages if os.path.exists(os.path.join(ROOT, u))) + "</urlset>"
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-open(os.path.join(ROOT, "_redirects"), "w").write("/blog-src/* /blog.html 302\n")
+open(os.path.join(ROOT, "_redirects"), "w").write("/blog-src/* /blog 302\n")
 print(f"Today {today}: {len(live)} of {len(POSTS)} posts live")

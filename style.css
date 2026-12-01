@@ -16,7 +16,7 @@ nav a.btn{opacity:1;padding:8px 18px;font-size:13px}
 .hero p.sub{font-size:clamp(19px,2.2vw,26px);color:#a1a1a6;max-width:700px;margin:0 auto 40px;line-height:1.4}
 section{padding:110px max(8%,24px);max-width:1200px;margin:0 auto}
 section.full{max-width:none;background:#f5f5f7}section.full>div{max-width:1200px;margin:0 auto}
-h2{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 20px;color:var(--ink)}
+h2,.page>h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0 0 20px;color:var(--ink)}
 .lead{font-size:clamp(18px,2vw,24px);color:var(--grey);max-width:720px;margin:0 0 56px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .card{background:var(--card);border-radius:28px;padding:36px;box-shadow:0 2px 14px rgba(0,0,0,.05);transition:transform .35s,box-shadow .35s}

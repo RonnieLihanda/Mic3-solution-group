@@ -40,7 +40,8 @@ for p in live:
     extra = '<script type="application/ld+json">' + json.dumps(ld) + '</script>'
     body = "".join(f"<p>{html.escape(x)}</p>" for x in p["body"])
     page = (head(p["title"] + " | Mic3 Solution Group", p["desc"], url, extra) + HEADER +
-        f'<article class="post"><p class="eyebrow" style="color:var(--copper-d)">Blog &middot; {nice(p["date"])}</p><h1>{html.escape(p["title"])}</h1>'
+        f'<article class="post"><h1>{html.escape(p["title"])}</h1>'
+        f'<p class="byline">By Hillary Lihanda, Mic3 Solution Group &nbsp;|&nbsp; {nice(p["date"])}</p>'
         f'{body}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit.html">Book an audit</a></p>'
         f'<p><a href="/blog.html">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
     open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w").write(page)

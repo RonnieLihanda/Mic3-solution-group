@@ -1,0 +1,12 @@
+# Files that must not be published on the website
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+wrangler.jsonc
+README.md
+blog-src
+__pycache__

@@ -15,7 +15,7 @@ POSTS = [
 },
 {
 "slug": "what-to-automate-first",
-"date": "2026-12-02",
+"date": "2026-12-01",
 "title": "What should you automate first? A five-minute scoring test",
 "desc": "A quick way to choose your first automation: score each repetitive task on frequency, time and error rate, then filter for plain rules.",
 "body": [
@@ -29,7 +29,7 @@ POSTS = [
 },
 {
 "slug": "lead-response-time",
-"date": "2026-12-03",
+"date": "2026-12-01",
 "title": "Your leads are cooling while you read this",
 "desc": "Most small companies lose leads quietly. A four-part fix for faster replies and better follow-up, without losing the human touch.",
 "body": [
@@ -43,7 +43,7 @@ POSTS = [
 },
 {
 "slug": "ai-with-a-human-in-the-loop",
-"date": "2026-12-04",
+"date": "2026-12-01",
 "title": "Using AI in your business: where to trust it and where to keep a human",
 "desc": "AI is fast at first drafts and unreliable at knowing when it is wrong. A simple pattern, with a real example, for using it safely.",
 "body": [
@@ -57,7 +57,7 @@ POSTS = [
 },
 {
 "slug": "the-automation-nobody-is-watching",
-"date": "2026-12-05",
+"date": "2026-12-02",
 "title": "The automation nobody is watching",
 "desc": "Automations fail silently. Five habits that catch breakages before a customer does, including a five-minute monthly test.",
 "body": [

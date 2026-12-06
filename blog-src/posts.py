@@ -71,7 +71,7 @@ POSTS = [
 },
 {
 "slug": "the-hidden-cost-of-just-ask-sam",
-"date": "2026-12-09",
+"date": "2026-12-06",
 "title": "The hidden cost of \"just ask Sam\"",
 "desc": "When one person holds the knowledge, everything slows down. How to find the people your company quietly depends on, and what to do about it.",
 "body": ["Every company has a Sam. The person who knows how the invoices really get approved, which client needs a phone call instead of an email, and where the file lives that nobody else can find.", "It feels efficient. Questions get answered fast. The cost shows up later: Sam is on leave and work stops, Sam is interrupted forty times a day, and Sam cannot take a promotion because nobody else can do the job.", "A simple way to find your Sams: ask each team lead one question. \"If this person were away for two weeks, what would break?\" Write down the answers. You will see the same two or three names appear again and again.", "Then take one process per person and get it written down, in plain steps, by asking them to do it while someone else watches and takes notes. An hour is usually enough for a first version. Do not aim for a perfect manual. Aim for something a capable colleague could follow on a bad day.", "Once a process is written, you can decide what to share, what to simplify and what to automate. Until then you are guessing.", "The point is not to remove Sam's value. It is to stop the company's speed depending on one person's calendar."],

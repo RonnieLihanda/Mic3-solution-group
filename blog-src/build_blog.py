@@ -56,7 +56,7 @@ idx = (head("Blog: workflow automation for growing companies | Mic3 Solution Gro
     f'<div class="grid">{cards}</div></section>' + FOOTER + '</body></html>')
 open(os.path.join(ROOT, "blog.html"), "w").write(idx)
 
-pages = ["index.html", "services.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
+pages = ["index.html", "services.html", "rfp-automation.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
 sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + \
      "".join(f"<url><loc>{SITE}/{'' if u == 'index.html' else u.removesuffix('.html')}</loc></url>" for u in pages if os.path.exists(os.path.join(ROOT, u))) + "</urlset>"
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)

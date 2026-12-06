@@ -78,6 +78,14 @@ POSTS = [
 "close": "If you would like help mapping where your company depends on one person, that is the first step of our workflow audit.",
 },
 {
+"slug": "why-your-team-ignores-the-new-tool",
+"date": "2026-12-09",
+"title": "Why your team quietly ignores the new tool you bought",
+"desc": "New software often goes unused because nobody changed the habit around it. Four steps that help a team actually adopt a tool.",
+"body": ["You bought the tool. You ran a demo. Three months later, half the team is still using the old spreadsheet and the new system holds a few dozen records nobody trusts.", "This is not a people problem. It is almost always a process problem. The tool was added on top of the way work already happened, so using it became extra work.", "Four steps help. First, pick one job for the tool, not ten. If the team cannot say in one sentence what it is for, it will not be used. Second, remove the old way on a set date. Two systems running side by side means the old one always wins. Third, make the first week easy: one short written guide with screenshots and one person who answers questions the same day. Fourth, ask the team what slowed them down, then fix that before you add anything else.", "Watch what people do, not what they say. If someone still keeps a private list, the tool is missing something, and that list tells you exactly what.", "A tool is only finished when the habit around it has changed."],
+"close": "If a tool in your company is not getting used and you want to know why, a short workflow audit will show you.",
+},
+{
 "slug": "spreadsheets-are-not-the-problem",
 "date": "2026-12-16",
 "title": "Spreadsheets are not the problem",

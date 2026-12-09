@@ -1,17 +1,183 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a Workflow Audit | Mic3 Solution Group</title><meta name="description" content="Tell us which process costs your team the most time. We reply within one working day to book a free 20-minute discovery call."><link rel="canonical" href="https://mic3solutionsgroup.com/book-an-audit"><meta property="og:type" content="website"><meta property="og:site_name" content="Mic3 Solution Group"><meta property="og:title" content="Book a Workflow Audit | Mic3 Solution Group"><meta property="og:description" content="Tell us which process costs your team the most time. We reply within one working day to book a free 20-minute discovery call."><meta property="og:url" content="https://mic3solutionsgroup.com/book-an-audit"><meta property="og:image" content="https://mic3solutionsgroup.com/assets/logo-black.png"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head><body><header><a href="/"><img src="assets/logo-black.png" alt="Mic3 Solution Group"></a><nav><a href="/">Home</a><a href="/services">Services</a><a href="/case-study">Case study</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="/book-an-audit">Book an audit</a></nav></header>
-<section class="page"><h1 class="reveal">Start with one process.</h1><p class="lead reveal">Tell us about the process that frustrates your team most. We'll reply within one working day to book a 20-minute discovery call. No cost, no obligation. Prefer to talk directly? Email <a href="mailto:info@mic3solutionsgroup.com">info@mic3solutionsgroup.com</a> or call or WhatsApp <a href="tel:+254797176466">+254 797 176 466</a>.</p>
-<form id="audit" action="https://docs.google.com/forms/d/e/1FAIpQLSeuugzOT75_ex-doepuzCczFILQBc9Z5oEHg3XPIechMA7hEw/formResponse" method="POST" target="hidden_iframe">
-<input name="entry.1329735091" placeholder="Your name" required>
-<input name="entry.23538122" placeholder="Business name" required>
-<input name="entry.315054603" type="email" placeholder="Email" required>
-<input name="entry.870682862" placeholder="WhatsApp number (optional)">
-<select name="entry.2019257684" required><option value="" disabled selected>Team size</option><option>1 to 4</option><option>5 to 20</option><option>21 to 50</option><option>50+</option></select>
-<input name="entry.1490357343" placeholder="Country" required>
-<select name="entry.534473773" id="pain" required><option value="" disabled selected>Which process costs your team the most time?</option><option>Client enquiries and follow-up</option><option>Onboarding new clients or projects</option><option>Proposals and quotes</option><option>Invoicing and payment reminders</option><option>Reporting and spreadsheets</option><option>Team tasks and project tracking</option><option>Something else?</option></select>
-<textarea name="entry.1069339304" id="more" rows="4" placeholder="Tell us a little more (optional)"></textarea>
-<button class="btn copper" style="cursor:pointer">Book my audit</button>
-<small>We use your details only to reply to this enquiry.</small></form>
-<div id="thanks" style="display:none;max-width:560px;padding:36px;border-radius:28px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.05)"><h3>Thank you.</h3><p>We'll reply within one working day to book your 20-minute discovery call.</p></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Workflow Scorecard and Audit | Mic3 Solution Group</title><meta name="description" content="Answer six short questions about the process that costs your team the most time. Get your scorecard and a first-step plan, then book a free 20-minute call."><link rel="canonical" href="https://mic3solutionsgroup.com/book-an-audit"><meta property="og:type" content="website"><meta property="og:site_name" content="Mic3 Solution Group"><meta property="og:title" content="Free Workflow Scorecard and Audit | Mic3 Solution Group"><meta property="og:description" content="Answer six short questions about the process that costs your team the most time. Get your scorecard and a first-step plan, then book a free 20-minute call."><meta property="og:url" content="https://mic3solutionsgroup.com/book-an-audit"><meta property="og:image" content="https://mic3solutionsgroup.com/assets/logo-black.png"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="style.css">
+<style>
+.qz{max-width:680px;margin:0 auto}
+.qz-head{text-align:center;margin-bottom:34px}
+.qz-head h1{font-size:clamp(34px,5.5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px}
+.qz-head p{color:var(--grey);font-size:clamp(17px,2vw,21px);margin:0 auto;max-width:560px}
+.qz-head p.eyebrow{color:var(--copper);font-size:15px;margin:0 0 18px}
+.qz-card{background:#fff;border-radius:32px;padding:clamp(24px,5vw,48px);box-shadow:0 2px 14px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.qz-bar{height:4px;background:#ececf0;border-radius:4px;margin-bottom:28px;overflow:hidden}
+.qz-bar i{display:block;height:100%;width:0;background:var(--copper);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.qz-step{display:none;animation:qin .5s cubic-bezier(.2,.7,.2,1)}.qz-step.on{display:block}
+@keyframes qin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.qz-n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--copper);margin:0 0 10px}
+.qz-q{font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 8px}
+.qz-sub{color:var(--grey);margin:0 0 24px;font-size:17px}
+.qz-opts{display:grid;gap:10px}
+.qz-opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:16px 20px;border:1.5px solid #e3e3e8;border-radius:18px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s,background .2s}
+.qz-opt small{display:block;color:var(--grey);font-size:14px;margin-top:2px}
+.qz-opt:hover{border-color:var(--copper);transform:translateY(-1px)}
+.qz-opt.sel{border-color:var(--copper);background:#fbf6f2;box-shadow:0 0 0 4px rgba(189,148,121,.2)}
+.qz-opts.locked .qz-opt:not(.sel){opacity:.45}
+.qz-ins{display:none;margin-top:20px;padding:18px 20px;border-radius:18px;background:#f5f5f7;font-size:16px;color:#3a3a3d}
+.qz-ins.on{display:block;animation:qin .45s ease}
+.qz-ins b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-d);margin-bottom:4px}
+.qz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.qz-back{background:none;border:0;font:inherit;font-size:16px;color:var(--grey);cursor:pointer;padding:8px 0}
+.qz-next{cursor:pointer;opacity:.35;pointer-events:none;transition:opacity .25s}
+.qz-next.ready{opacity:1;pointer-events:auto}
+.qz-form{display:grid;gap:12px}
+.qz-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.qz-row{grid-template-columns:1fr}}
+.qz-note{font-size:13px;color:var(--grey);margin-top:6px}
+.qz-res{display:none}.qz-res.on{display:block;animation:qin .6s ease}
+.qz-ring{width:160px;height:160px;margin:0 auto 18px;position:relative}
+.qz-ring svg{transform:rotate(-90deg)}
+.qz-ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.qz-ring .bg{stroke:#ececf0}.qz-ring .fg{stroke:var(--copper);stroke-dasharray:439.8;stroke-dashoffset:439.8;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.qz-ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:700;letter-spacing:-.03em}
+.qz-ring span small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.qz-res h2{text-align:center;font-size:clamp(26px,4vw,34px);margin:0 0 6px}
+.qz-lab{text-align:center;color:var(--grey);margin:0 0 26px}
+.qz-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.qz-stat{background:#f5f5f7;border-radius:18px;padding:16px 18px}
+.qz-stat b{display:block;font-size:26px;letter-spacing:-.02em}.qz-stat span{font-size:13px;color:var(--grey)}
+.qz-blk{border-top:1px solid #ececf0;padding:18px 0}
+.qz-blk h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-d);margin:0 0 6px}
+.qz-blk p{margin:0;font-size:17px}
+.qz-blk ol{margin:0;padding-left:20px;font-size:17px}.qz-blk li{margin-bottom:6px}
+.qz-cta{text-align:center;margin-top:10px}
+.qz-trust{text-align:center;color:var(--grey);font-size:14px;margin-top:18px}
+</style></head><body><header><a href="/"><img src="assets/logo-black.png" alt="Mic3 Solution Group"></a><nav><a href="/">Home</a><a href="/services">Services</a><a href="/case-study">Case study</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="/book-an-audit">Book an audit</a></nav></header>
+<section class="page"><div class="qz">
+<div class="qz-head reveal"><p class="eyebrow">Free workflow scorecard</p><h1>Where is your team losing time?</h1><p>Six quick questions. You get a score, an estimate of the hours leaking out of one process, and a first-step plan. About two minutes.</p></div>
+
+<div class="qz-card reveal" id="card">
+<div class="qz-bar"><i id="bar"></i></div>
+
+<form id="audit" action="https://docs.google.com/forms/d/e/1FAIpQLSeuugzOT75_ex-doepuzCczFILQBc9Z5oEHg3XPIechMA7hEw/formResponse" method="POST" target="hidden_iframe" autocomplete="on">
+<input type="hidden" name="entry.534473773" id="f_pain">
+<input type="hidden" name="entry.1069339304" id="f_more">
+
+<div class="qz-step on" data-s="0">
+<p class="qz-n">Question 1 of 6</p><h2 class="qz-q">Which process costs your team the most time?</h2><p class="qz-sub">Pick the one that frustrates you most. We'll build your scorecard around it.</p>
+<div class="qz-opts" data-k="pain"></div><div class="qz-ins"><b>What we usually see</b><span></span></div>
+</div>
+
+<div class="qz-step" data-s="1">
+<p class="qz-n">Question 2 of 6</p><h2 class="qz-q">How is it handled today?</h2><p class="qz-sub">Be honest. There is no wrong answer, and it changes your plan.</p>
+<div class="qz-opts" data-k="how"></div><div class="qz-ins"><b>What this means</b><span></span></div>
+</div>
+
+<div class="qz-step" data-s="2">
+<p class="qz-n">Question 3 of 6</p><h2 class="qz-q">How many hours a week does your team spend on it?</h2><p class="qz-sub">A rough guess across everyone involved is fine.</p>
+<div class="qz-opts" data-k="hrs"></div><div class="qz-ins"><b>Your number</b><span></span></div>
+</div>
+
+<div class="qz-step" data-s="3">
+<p class="qz-n">Question 4 of 6</p><h2 class="qz-q">What happens when it slips?</h2><p class="qz-sub">Choose the cost you feel most.</p>
+<div class="qz-opts" data-k="cost"></div><div class="qz-ins"><b>Why it matters</b><span></span></div>
+</div>
+
+<div class="qz-step" data-s="4">
+<p class="qz-n">Question 5 of 6</p><h2 class="qz-q">If your key person was away for a week, what happens?</h2><p class="qz-sub">This shows how much of the process lives in someone's head.</p>
+<div class="qz-opts" data-k="dep"></div><div class="qz-ins"><b>What this means</b><span></span></div>
+</div>
+
+<div class="qz-step" data-s="5">
+<p class="qz-n">Last step</p><h2 class="qz-q">Where should we send your scorecard?</h2><p class="qz-sub">Your score and first-step plan appear on the next screen. We'll also reply within one working day to offer a free 20-minute call.</p>
+<div class="qz-form">
+<div class="qz-row"><input name="entry.1329735091" id="n" placeholder="Your name" autocomplete="name" required><input name="entry.23538122" id="b" placeholder="Business name" autocomplete="organization" required></div>
+<input name="entry.315054603" id="e" type="email" placeholder="Email" autocomplete="email" required>
+<div class="qz-row"><select name="entry.2019257684" id="t" required><option value="" disabled selected>Team size</option><option>1 to 4</option><option>5 to 20</option><option>21 to 50</option><option>50+</option></select><input name="entry.1490357343" id="c" placeholder="Country" autocomplete="country-name" required></div>
+<input name="entry.870682862" placeholder="WhatsApp number (optional)" autocomplete="tel">
+<p class="qz-note">We use your details only to send your scorecard and reply to you. No newsletter, no sharing.</p>
+</div>
+</div>
+
+<div class="qz-nav" id="nav"><button type="button" class="qz-back" id="back" style="visibility:hidden">&larr; Back</button><button type="button" class="btn copper qz-next" id="next">Continue</button></div>
+</form>
+
+<div class="qz-res" id="res">
+<div class="qz-ring"><svg width="160" height="160" viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="fg" cx="80" cy="80" r="70"/></svg><span><b id="sc">0</b><small>Time-leak score</small></span></div>
+<h2 id="rt"></h2><p class="qz-lab" id="rl"></p>
+<div class="qz-stats"><div class="qz-stat"><b id="hy">0</b><span>hours a year in this process</span></div><div class="qz-stat"><b id="hs">0</b><span>realistic hours to win back</span></div></div>
+<div class="qz-blk"><h3>What is probably going wrong</h3><p id="r1"></p></div>
+<div class="qz-blk"><h3>Your first three steps</h3><ol id="r2"></ol></div>
+<div class="qz-blk"><h3>What we would build</h3><p id="r3"></p></div>
+<div class="qz-cta"><p style="margin:0 0 16px;color:var(--grey)">We'll email you within one working day to book your free 20-minute call. Prefer to talk now? WhatsApp <a href="https://wa.me/254797176466" style="color:var(--copper-d)">+254 797 176 466</a>.</p><a class="btn copper" href="/services">See how we work</a></div>
+</div>
+</div>
+<p class="qz-trust">Free. No obligation. Estimates are based on your own answers, not a guarantee.</p>
+</div>
 <iframe name="hidden_iframe" id="hidden_iframe" style="display:none"></iframe>
-<script>var sent=false;document.getElementById("audit").addEventListener("submit",function(){sent=true;var m=document.getElementById("more");if(!m.value.trim())m.value="n/a"});document.getElementById("hidden_iframe").addEventListener("load",function(){if(sent){document.getElementById("audit").style.display="none";document.getElementById("thanks").style.display="block"}});</script></section>
+<script>
+(function(){
+var Q={
+pain:[
+["Client enquiries and follow-up","Leads wait, replies are late","Most teams lose leads in the first 24 hours. The fix is rarely more effort. It is an instant acknowledgement and a follow-up that runs on its own."],
+["Onboarding new clients or projects","Forms, folders, welcome emails","Onboarding is usually the same 10 steps done by hand every time. That makes it the easiest process to automate and the first one clients notice."],
+["Proposals and quotes","Slow to write, slow to send","Proposals usually reuse about 80% of earlier work. Teams that template and automate that part often cut turnaround from days to hours."],
+["Invoicing and payment reminders","Chasing money by hand","Late payment is mostly a reminder problem. Invoices that send themselves and polite automatic reminders protect your cash flow."],
+["Reporting and spreadsheets","Copying data between tools","Manual reporting is where small copy-paste errors hide. One source of truth that updates itself removes both the hours and the doubt."],
+["Team tasks and project tracking","Who is doing what, by when?","When tasks live in chat and memory, work gets dropped. A simple tracked flow with automatic nudges fixes it without adding meetings."],
+["Something else?","Tell us on the call","No problem. Most processes follow the same pattern: repeat steps, handoffs and chasing. We'll map yours on the call."]],
+how:[
+["Mostly memory and chat messages",3,"This is the highest-risk setup. Nothing is written down, so quality depends on who is online that day. Writing the steps down is step one, before any tool."],
+["Spreadsheets and email",2,"Common and workable, but every handoff is manual. This is where most of the quick wins sit."],
+["A few tools that do not talk to each other",1,"You have done the hard part by choosing tools. The gap is the glue between them, which is exactly what automation connects."],
+["A documented, mostly automated flow",0,"You are ahead of most teams. We would look for the last manual handoffs and for monitoring."]],
+hrs:[
+["Under 2 hours",1,1],["2 to 5 hours",2,3.5],["5 to 10 hours",3,7.5],["More than 10 hours",3,12]],
+cost:[
+["Leads or clients wait too long",2,"Speed of response is one of the strongest drivers of winning work. Slow replies cost revenue you never see on a report."],
+["Payments arrive late",2,"Late payment is a cash-flow cost. Every extra week unpaid is money you are lending for free."],
+["Mistakes and rework",3,"Rework doubles the time cost, because you pay for the task twice. Checks built into the flow catch errors early."],
+["Everything waits on me",3,"When the owner is the bottleneck, growth stalls at your own capacity. Clear steps and automation hand the work back to the team."],
+["Nothing serious yet",0,"Good. This is the cheapest time to fix a process, before volume makes it painful."]],
+dep:[
+["Everything stops",3,"That is a single point of failure. Documenting the process as a short SOP is the fastest protection you can buy."],
+["It slows down a lot",2,"Partly documented, partly in someone's head. A written checklist and a few automations close the gap."],
+["Others cover, with effort",1,"Cover works, but it costs the team stress. A shared standard process makes cover easy."],
+["It runs fine without them",0,"Strong. Your process is already transferable, so improvements will stack well."]]};
+var DX={
+"Client enquiries and follow-up":["Enquiries arrive in several places and nobody owns the first reply, so warm leads go cold.",["Pick one inbox or form for every enquiry.","Send an automatic acknowledgement within minutes.","Add a follow-up at day 2 and day 5 if there is no reply."],"An enquiry capture flow: form to CRM or sheet, instant reply, owner notification and scheduled follow-ups."],
+"Onboarding new clients or projects":["Each new client triggers the same manual steps, and one forgotten step creates a bad first impression.",["List the steps you repeat for every new client.","Turn them into one checklist with owners.","Automate the welcome email, folder and task creation."],"An onboarding flow: one signed-off trigger that creates folders, tasks, welcome message and reminders."],
+"Proposals and quotes":["Every proposal is rewritten from scratch, so sending is slow and details drift.",["Keep your three best proposals as templates.","Mark the parts that change per client.","Generate and send from a form, with a follow-up on day 3."],"A proposal generator: intake form to branded document, approval step, send and follow-up."],
+"Invoicing and payment reminders":["Invoices go out late and reminders depend on someone remembering to chase.",["Invoice on a fixed trigger, such as work completed.","Set reminders before and after the due date.","Review one weekly list of unpaid invoices."],"A billing flow: invoice creation, automatic reminder sequence and a weekly overdue summary."],
+"Reporting and spreadsheets":["Data is copied by hand between tools, so reports are slow and numbers are hard to trust.",["Choose the five numbers that matter.","Find where each number is first created.","Connect those sources to one self-updating report."],"A reporting pipeline: sources pulled into one sheet or dashboard that refreshes and sends itself weekly."],
+"Team tasks and project tracking":["Work is assigned in chat and tracked in heads, so tasks slip and status needs meetings.",["Put every task in one place with an owner and date.","Standardise three task types with checklists.","Add automatic reminders for overdue work."],"A task flow: requests become tracked tasks with owners, due dates and automatic nudges."],
+"Something else?":["The pattern is usually repeat steps, manual handoffs and chasing.",["Write the process as numbered steps.","Mark every handoff between people or tools.","Pick the single most repeated step to automate first."],"A custom flow mapped on your call, starting with the single most repeated step."]};
+var st={pain:null,how:null,hrs:null,cost:null,dep:null},cur=0,TOTAL=6;
+var steps=[].slice.call(document.querySelectorAll('.qz-step')),bar=document.getElementById('bar'),next=document.getElementById('next'),back=document.getElementById('back');
+function build(k){var box=document.querySelector('[data-k="'+k+'"]');Q[k].forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='qz-opt';b.innerHTML=o[0]+(k==='pain'?'<small>'+o[1]+'</small>':'');b.addEventListener('click',function(){pick(k,i,b,box)});box.appendChild(b)})}
+['pain','how','hrs','cost','dep'].forEach(build);
+function insight(k,i){var o=Q[k][i];if(k==='pain')return o[2];if(k==='hrs'){var y=Math.round(o[2]*48);return 'About '+y+' hours a year, roughly '+Math.round(y/8)+' working days, spent on one process.'}return o[2]}
+function pick(k,i,b,box){[].forEach.call(box.children,function(c){c.classList.remove('sel')});b.classList.add('sel');box.classList.add('locked');st[k]=i;var ins=box.parentNode.querySelector('.qz-ins');ins.querySelector('span').textContent=insight(k,i);ins.classList.add('on');next.classList.add('ready')}
+function show(n){cur=n;steps.forEach(function(s,i){s.classList.toggle('on',i===n)});bar.style.width=((n)/TOTAL*100+8)+'%';back.style.visibility=n===0?'hidden':'visible';next.textContent=n===5?'Show my scorecard':'Continue';var k=['pain','how','hrs','cost','dep'][n];next.classList.toggle('ready',n===5?valid():st[k]!==null);window.scrollTo({top:document.getElementById('card').offsetTop-90,behavior:'smooth'})}
+function valid(){return ['n','b','e','t','c'].every(function(id){var el=document.getElementById(id);return el.value.trim()&&el.checkValidity()})}
+['n','b','e','t','c'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',function(){if(cur===5)next.classList.toggle('ready',valid())});el.addEventListener('change',function(){if(cur===5)next.classList.toggle('ready',valid())})});
+back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+next.addEventListener('click',function(){if(cur<5){show(cur+1)}else if(valid()){finish()}});
+function finish(){
+var pts=Q.how[st.how][1]+Q.hrs[st.hrs][1]+Q.cost[st.cost][1]+Q.dep[st.dep][1];
+var score=Math.max(8,Math.round(pts/12*100));
+var hy=Math.round(Q.hrs[st.hrs][2]*48),hs=Math.round(hy*(score>=67?.6:score>=34?.5:.35));
+var pain=Q.pain[st.pain][0],d=DX[pain];
+var band=score>=67?['High time leak','Your process is costing you real hours and real risk. The good news is that it is very fixable.']:score>=34?['Moderate time leak','Parts of your process work, but manual handoffs are quietly taking time every week.']:['Low time leak','You are in good shape. The gains are in the last manual handoffs.'];
+document.getElementById('f_pain').value=pain;
+document.getElementById('f_more').value='SCORECARD '+score+'/100 | Handled: '+Q.how[st.how][0]+' | Hours/week: '+Q.hrs[st.hrs][0]+' | When it slips: '+Q.cost[st.cost][0]+' | Key person away: '+Q.dep[st.dep][0];
+document.getElementById('audit').submit();
+document.getElementById('audit').style.display='none';document.querySelector('.qz-bar').style.display='none';
+document.getElementById('rt').textContent=band[0];document.getElementById('rl').textContent=band[1];
+document.getElementById('hy').textContent=hy;document.getElementById('hs').textContent='about '+hs;
+document.getElementById('r1').textContent=d[0];document.getElementById('r3').textContent=d[2];
+document.getElementById('r2').innerHTML=d[1].map(function(x){return '<li>'+x+'</li>'}).join('');
+var res=document.getElementById('res');res.classList.add('on');window.scrollTo({top:document.getElementById('card').offsetTop-90,behavior:'smooth'});
+var fg=document.getElementById('fg'),sc=document.getElementById('sc');setTimeout(function(){fg.style.strokeDashoffset=439.8*(1-score/100)},80);
+var t0=null;(function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1300,1);sc.textContent=Math.round(score*p);if(p<1)requestAnimationFrame(tick)})(performance.now());
+}
+show(0);
+})();
+</script></section>
 <footer><p style="margin:0 0 8px">Contact: <a href="mailto:info@mic3solutionsgroup.com" style="color:#bd9479">info@mic3solutionsgroup.com</a> &middot; <a href="tel:+254797176466" style="color:#bd9479">+254 797 176 466</a></p>&copy; 2026 Mic3 Solution Group. Registered in Kenya.</footer><script src="script.js"></script></body></html>

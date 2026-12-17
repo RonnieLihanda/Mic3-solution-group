@@ -1,5 +1,13 @@
 EXTRA = [
 {
+"slug": "why-bids-fail-is-not-a-writing-problem",
+"date": "2026-12-21",
+"title": "Why most bids fail before anyone starts writing",
+"desc": "Missed requirements and missed deadlines usually trace back to one thing: information that never reached the bid team. How to fix the flow.",
+"body": ["Ask a company why it lost or missed a bid and you will hear about the writing: not enough time, not enough writers. Look closer and the real cause is usually earlier. The information the bid needed was not where the team could find it.", "In many firms, management holds the facts: registrations, past projects, key staff, pricing limits, whether to bid at all. The bid team holds the pen. When the two do not talk clearly, the team waits, guesses, or works on a bid the company should never have chased.", "The pattern repeats. A firm that wants to enter a new market bids on everything it sees. Nobody checks the requirements on day one. Mandatory forms surface on the last day. A requirement is missed and the bid is rejected, however good the writing.", "Fix it in three parts. First, a go/no-go checklist, so you only bid on work you can win and deliver. Second, a requirements checklist for every bid, with an owner and a status against each line. Third, one company data sheet that management keeps current, so the team never has to ask for the basics.", "Then set the communication rules. Every request to management has a name and a due date. The internal deadline sits two days before the real one. Someone other than the main writer knows how the process works.", "None of this needs new software. It needs agreement on who supplies what, and when."],
+"close": "If your bids run on one person's memory, a workflow audit is a good first step. We have helped teams cut proposals from weeks to days with exactly this kind of system.",
+},
+{
 "slug": "the-meeting-that-should-have-been-a-form",
 "date": "2026-12-14",
 "title": "The meeting that should have been a form",
@@ -57,7 +65,7 @@ EXTRA = [
 },
 {
 "slug": "the-quiet-bottleneck-approvals",
-"date": "2026-12-21",
+"date": "2026-12-22",
 "title": "The quiet bottleneck: approvals",
 "desc": "Work often waits days for a yes. How to speed up approvals without losing control, using clear rules and simple routing.",
 "body": ["Ask your team where work waits the longest and many will say: for approval. A quote waits for a signature, a purchase waits for a manager, a draft waits for a second pair of eyes. Nothing is wrong with the work. It is simply sitting in someone's inbox.", "Approvals are useful controls, but most companies add them without ever removing any. Over time, everything needs a sign-off, and the people who sign become the slowest part of the company.", "Start by sorting approvals into three types. Those that protect against real risk, such as large payments or legal commitments. Those that exist out of habit. And those that are just informing someone.", "Keep the first type. Replace the second with clear limits: anyone can approve up to a set amount. Turn the third into a notification, since nobody needs to wait for a simple FYI.", "For the approvals that remain, make them easy. The request should arrive with everything needed to decide, in one place, with a one-click yes or no. Add a reminder after a day and a backup approver for when someone is away.", "Faster approvals do not mean less control. They mean that control is applied where it matters."],
@@ -65,7 +73,7 @@ EXTRA = [
 },
 {
 "slug": "five-questions-before-hiring-an-automation-expert",
-"date": "2026-12-22",
+"date": "2026-12-23",
 "title": "Five questions to ask before hiring anyone to automate your business",
 "desc": "Whether it is a freelancer or an agency, these five questions help you judge if someone will deliver a working system or just a demo.",
 "body": ["Automation is easy to demonstrate and hard to deliver well. A flashy demo can hide a system that breaks the first time something unusual happens. These questions help you tell the difference.", "One: how will you understand my process before building anything? A good answer involves talking to the people who do the work. A weak answer jumps straight to tools.", "Two: what happens when something fails? Look for alerts, an owner and a recovery guide. If they have not thought about failure, they have not run systems for long.", "Three: who owns it afterwards? You should have access to everything, written documentation and no hidden dependence on the builder.", "Four: how will we measure success? Expect a before number and an after number agreed in advance.", "Five: what would you advise me not to automate? Someone who says everything can be automated is selling. Someone who names what should stay with people is thinking about your business.", "Also ask for a small first project with a fixed price. It limits your risk and shows how they work."],
@@ -73,7 +81,7 @@ EXTRA = [
 },
 {
 "slug": "the-monday-report-that-takes-four-hours",
-"date": "2026-12-23",
+"date": "2026-12-24",
 "title": "The Monday report that takes four hours",
 "desc": "Weekly reports are often assembled by hand from several sources. How to cut the work and make the report more useful.",
 "body": ["Somewhere in your company, a person spends Monday morning copying numbers from three systems into a spreadsheet and sending it to management. It takes four hours. By the time it arrives, the numbers are already a few days old.", "Manual reports have two costs. The time itself, and the errors that come with copying. A single wrong cell can lead to a wrong decision that nobody traces back.", "Start with the reader. Ask the people who receive the report which numbers they actually use. You will often find half the report is never read. Cut it down to five to eight numbers that drive decisions.", "Then trace where each number comes from. If it lives in a system that can export data, connect it so the report updates itself. If it lives in someone's head, that is a process to write down first.", "Automate the collecting and the formatting, but keep a human for the sentence at the top: what changed and what to do about it. Numbers without interpretation get ignored.", "Finally, deliver it at a fixed time, in the same place, in the same format. A reliable report builds trust and gets read."],
@@ -81,7 +89,7 @@ EXTRA = [
 },
 {
 "slug": "remote-teams-and-unwritten-rules",
-"date": "2026-12-24",
+"date": "2026-12-25",
 "title": "Remote teams run on what is written down",
 "desc": "In an office, unwritten rules spread by overhearing. In a remote team they do not. Why clear written processes matter more when people are apart.",
 "body": ["In an office, people pick up how things work by watching and overhearing. A new hire sits near a colleague and learns without anyone planning it. Remote teams lose that for free.", "The result is that remote teams that do not write things down depend on constant messages: how do I do this, who approves that, where is the file. Each question interrupts someone, and each answer lives in a chat that nobody can find later.", "The fix is writing, but in a light way. Keep short guides for repeating tasks. Record a quick screen video when a step is hard to describe. Store everything in one place with simple names.", "Make decisions visible. When something is agreed, write the decision and the reason in a shared place. People in other time zones can then catch up without a call.", "Be clear about response times. Saying 'we answer within one working day' removes the anxiety of waiting and the habit of chasing.", "Teams working across countries benefit most from this discipline. Written processes do not care about time zones."],
@@ -89,7 +97,7 @@ EXTRA = [
 },
 {
 "slug": "when-not-to-automate",
-"date": "2026-12-25",
+"date": "2026-12-26",
 "title": "When not to automate",
 "desc": "Not everything should be automated. Four situations where keeping the work with people gives a better result.",
 "body": ["It is odd for an automation company to say this, but not everything should be automated. Doing it in the wrong place costs money and can damage relationships.", "First, when the process is still changing. If you are still working out how it should run, automating it locks in your current guess. Let it settle for a few months first.", "Second, when it happens rarely. A task done twice a year may take a day to automate and save an hour. Write a checklist instead.", "Third, when the relationship is the point. A condolence message, a negotiation, a difficult client call. Efficiency is not what the other person wants from you.", "Fourth, when a mistake would be costly and hard to see. If nobody would notice an error until it hurt the business, keep a human in the loop.", "A useful check before building anything: would a thoughtful customer be happy to know this was automated? If yes, go ahead. If they would feel brushed off, keep it personal."],
@@ -97,7 +105,7 @@ EXTRA = [
 },
 {
 "slug": "fix-the-process-before-blaming-the-people",
-"date": "2026-12-26",
+"date": "2026-12-27",
 "title": "Fix the process before blaming the people",
 "desc": "When the same mistake keeps happening, the cause is usually the process, not the person. A better way to respond to repeated errors.",
 "body": ["A client gets the wrong invoice. A task is missed. A deadline slips. The first instinct is to ask who made the mistake. It feels reasonable, but it rarely stops the next one.", "If the same type of error happens with different people, the problem is not the people. It is something in the way the work is set up: unclear instructions, too many handovers, no checklist, or a tool that makes the wrong action easy.", "Next time something goes wrong, ask four questions instead. What happened, step by step? What made the mistake easy to make? How could we have caught it earlier? What one change would prevent it?", "Often the change is small. A required field, a checklist item, a reminder, a second pair of eyes on one step. These cost little and remove the problem for everyone.", "This approach also changes the culture. People who are not afraid of blame report problems early, and early reports are cheaper to fix.", "Keep accountability for results, but put the energy into the design of the work."],
@@ -105,7 +113,7 @@ EXTRA = [
 },
 {
 "slug": "one-source-of-truth-for-small-teams",
-"date": "2026-12-27",
+"date": "2026-12-28",
 "title": "One source of truth: the cheapest upgrade for a small team",
 "desc": "Customer details live in email, a spreadsheet and someone's phone. Why one shared place for key information saves time and errors.",
 "body": ["Where is the latest version of a client's details in your company? If the answer is 'it depends', you have a source of truth problem.", "It usually grows slowly. A contact is saved in an email, then in a spreadsheet, then in a sales tool, then on a phone. Each copy is changed at a different time. Soon nobody trusts any of them.", "The cost is real. Duplicate messages to clients, outdated prices in quotes, time spent asking colleagues which version is right.", "Choose one place for each kind of information: clients, projects, invoices. It can be a simple tool. What matters is the rule that this is the place, and everything else is a copy.", "Then connect the rest. When a new enquiry arrives, it goes straight into the main place. When details change, they change there first. Where possible, let the tools update each other instead of relying on people to copy.", "Start with clients only. One list, one owner, one agreed set of fields. It is a small project, and it makes every later automation easier to build."],

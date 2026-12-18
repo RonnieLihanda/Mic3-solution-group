@@ -8,7 +8,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from posts import POSTS
 from posts_extra import EXTRA
-POSTS = POSTS + EXTRA
+from posts_extra2 import EXTRA2
+POSTS = POSTS + EXTRA + EXTRA2
 
 SITE = "https://mic3solutionsgroup.com"
 today = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")

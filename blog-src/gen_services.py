@@ -98,10 +98,10 @@ def head(title, desc, path, extra=""):
 def faq_schema(faq):
     return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}) + '</script>'
 
-def page(s):
+def page(s, stats=None, head_html=None, others_extra=True, mid=""):
     others = "".join('<a href="/%s">%s</a>' % (o["slug"], o["name"]) for o in SERVICES if o["slug"] != s["slug"])
-    others += '<a href="/rfp-automation">RFP and Proposal Automation</a><a href="/rfp-match">RFP Match Brief</a>'
-    h = head(s["title"], s["desc"], "/" + s["slug"], faq_schema(s["faq"]))
+    if others_extra: others += '<a href="/rfp-automation">RFP and Proposal Automation</a><a href="/rfp-match">RFP Match Brief</a>'
+    h = head_html or head(s["title"], s["desc"], "/" + s["slug"], faq_schema(s["faq"]))
     pains = "".join('<div class="card reveal">%s</div>' % p for p in s["pains"])
     gets = "".join('<div class="card reveal"><div class="num">0%d</div><h3>%s</h3><p>%s</p></div>' % (i+1, a, b) for i,(a,b) in enumerate(s["gets"]))
     steps = "".join("<span>%s</span>" % x for x in s["steps"])
@@ -110,9 +110,10 @@ def page(s):
     big = 'class="big" style="font-size:30px"'
     return (h + HEADER +
      '<section class="hero"><p class="eyebrow">%s</p><h1>%s</h1><p class="sub">%s</p><a class="btn copper" href="/book-an-audit">Book a workflow audit</a></section>' % (s["eyebrow"], s["h1"], s["sub"]) +
+     (('<div class="stats">' + "".join('<div class="stat"><div class="lbl">%s</div><div %s>%s</div><small>%s</small></div>' % (a, big, b, c) for a,b,c in stats) + '</div>') if stats else (
      '<div class="stats"><div class="stat"><div class="lbl">Timeline</div><div %s>%s</div></div>' % (big, s["time"]) +
      '<div class="stat"><div class="lbl">Scope</div><div %s>Fixed</div><small>No hourly billing</small></div>' % big +
-     '<div class="stat"><div class="lbl">Delivery</div><div %s>Remote</div><small>Anywhere in the world</small></div></div>' % big +
+     '<div class="stat"><div class="lbl">Delivery</div><div %s>Remote</div><small>Anywhere in the world</small></div></div>' % big)) +
      '<section><p class="eyebrow">Sound familiar?</p><h2 class="reveal">The problem this solves.</h2><div class="grid pain">%s</div></section>' % pains +
      '<section class="full"><div><p class="eyebrow">What you get</p><h2 class="reveal">What we deliver.</h2><div class="grid">%s</div></div></section>' % gets +
      '<section><p class="eyebrow">How it works</p><h2 class="reveal">Five steps, start to finish.</h2><div class="flow after reveal">%s</div>' % steps +

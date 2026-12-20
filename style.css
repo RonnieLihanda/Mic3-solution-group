@@ -138,3 +138,8 @@ img{max-width:100%;height:auto}
 .otherlinks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
 .otherlinks a{border:1px solid #d2d2d7;border-radius:980px;padding:10px 20px;color:var(--ink);text-decoration:none;font-size:16px;background:#fff;transition:.2s}
 .otherlinks a:hover{border-color:var(--copper);color:var(--copper-d)}
+.formwrap{max-width:640px;margin:0 auto;text-align:center}
+.formwrap form{background:#fff;border-radius:22px;padding:34px;box-shadow:0 10px 40px rgba(0,0,0,.07)}
+.formwrap input,.formwrap select{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:15px 16px;border:1px solid #d2d2d7;border-radius:12px;background:#fbfbfd;color:var(--ink);transition:.2s}
+.formwrap input:focus,.formwrap select:focus{outline:0;border-color:var(--copper);background:#fff;box-shadow:0 0 0 4px rgba(189,148,121,.18)}
+.formwrap form .btn{width:100%;padding:16px}

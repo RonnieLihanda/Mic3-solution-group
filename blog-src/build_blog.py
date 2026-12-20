@@ -15,7 +15,7 @@ SITE = "https://mic3solutionsgroup.com"
 today = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%Y-%m-%d")
 
 HEADER = ('<header><a href="/"><img src="/assets/logo-black.png" alt="Mic3 Solution Group"></a><nav>'
- '<a href="/">Home</a><a href="/services">Services</a><a href="/case-study">Case study</a>'
+ '<a href="/">Home</a><div class="dd"><a href="/services">Services</a><div class="dd-menu"><a href="/services#audit">Workflow Audit and Team Training</a><a href="/services#intake">Client Intake to Project Board</a><a href="/services#lead">Lead Response System</a><a href="/rfp-automation">RFP and Proposal Automation</a><a href="/rfp-match">RFP Match Brief</a><a href="/services#support">Monthly Support</a></div></div><a href="/case-study">Case study</a>'
  '<a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a>'
  '<a class="btn" href="/book-an-audit">Book an audit</a></nav></header>')
 FOOTER = ('<footer><p style="margin:0 0 8px">Contact: <a href="mailto:info@mic3solutionsgroup.com" style="color:#bd9479">info@mic3solutionsgroup.com</a>'

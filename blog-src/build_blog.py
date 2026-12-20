@@ -35,6 +35,12 @@ os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
 def nice(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%-d %B %Y")
 
+def rfp_link(p):
+    k = (p["slug"] + " " + p["title"]).lower()
+    if any(w in k for w in ("bid", "rfp", "proposal", "compliance", "tender")):
+        return '<p>Related: <a href="/rfp-automation">the RFP Response System</a>, a compliance matrix, answer library and bid or no-bid checklist for small teams.</p>'
+    return ""
+
 for p in live:
     url = f'{SITE}/blog/{p["slug"]}'
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
@@ -45,7 +51,7 @@ for p in live:
     page = (head(p["title"] + " | Mic3 Solution Group", p["desc"], url, extra) + HEADER +
         f'<article class="post"><h1>{html.escape(p["title"])}</h1>'
         f'<p class="byline">By Hillary Lihanda, Mic3 Solution Group &nbsp;|&nbsp; {nice(p["date"])}</p>'
-        f'{body}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit">Book an audit</a></p>'
+        f'{body}{rfp_link(p)}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit">Book an audit</a></p>'
         f'<p><a href="/blog">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
     open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w").write(page)
 

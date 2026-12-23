@@ -98,5 +98,19 @@ def build():
         s, faq, "Want the process built for you?", "We build a custom system around how you bid, and train your team to run it.", "/rfp-automation", "See RFP and Proposal Automation",
         [("/compliance-matrix-template", "Free compliance matrix template"), ("/bid-no-bid-checklist", "Bid/no-bid checklist"), ("/rfp-demo", "Watch the RFP demo")])
 
+def build_resources():
+    sub = lambda items: '<div class="grid">' + cards(items) + '</div>'
+    def lk(path, label, txt): return (label, '%s <a href="%s">Open</a>' % (txt, path))
+    s = sec("Free templates", "Download and use today.", sub([lk("/compliance-matrix-template", "Compliance matrix template", "A free Excel file, a six-step guide and a worked example."), lk("/bid-no-bid-checklist", "Bid or no-bid checklist", "A free Excel scorecard with knock-out questions and a weighted score.")]))
+    s += sec("Compare", "Tool, chatbot or system?", sub([lk("/rfp-software-vs-mic3", "RFP software vs Mic3", "A plain comparison for firms without a proposal team."), lk("/chatgpt-for-rfps", "ChatGPT for RFPs", "What it does well, where it fails, and what to build around it.")]), ' class="full"')
+    s += sec("Learn", "Plain-English guides.", sub([lk("/rfp-glossary", "RFP glossary", "Ten terms every bidder meets, with practical steps."), lk("/rfp-demo", "RFP demo", "Watch each step run on a real open RFP."), lk("/blog/why-bids-fail-is-not-a-writing-problem", "Why bids fail", "Most bids are lost before anyone writes.")]))
+    faq = [("Are the resources free?", "Yes. The templates are free Excel files with no sign-up."), ("Who are these resources for?", "Small contractors, consultancies and other firms that respond to RFPs and RFQs without a dedicated proposal team.")]
+    page("resources.html", "/resources", "Free RFP Resources: Templates, Guides and Comparisons | Mic3 Solution Group",
+        "Free RFP resources for small firms: a compliance matrix template, a bid/no-bid checklist, a glossary and comparisons.",
+        "Resources", "Free RFP resources.", "Templates, guides and comparisons for firms that bid.",
+        "Mic3 offers free RFP resources for small firms: a compliance matrix template, a bid/no-bid checklist, a plain-English glossary and two comparisons. All downloads are free with no sign-up.",
+        s, faq, "Want it built into every bid?", "We build a custom system around how you bid, and train your team to run it.", "/rfp-automation", "See RFP and Proposal Automation",
+        [("/rfp-match", "Free RFP Match Brief"), ("/blog", "Blog")])
+
 if __name__ == "__main__":
-    build(); print("ok", len(T) + 1)
+    build(); build_resources(); print("ok", len(T) + 1)

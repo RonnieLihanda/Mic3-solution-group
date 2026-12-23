@@ -39,17 +39,49 @@ def rfp_link(p):
         return '<p>Related: <a href="/rfp-automation">the RFP Response System</a>, a compliance matrix, answer library and bid or no-bid checklist for small teams.</p>'
     return ""
 
+STOP = set("the a an and or of to for in on is are not why how what your you with from that this it be do does automation business ask before anyone need which one when who".split())
+def toks(p):
+    import re
+    return set(w for w in re.findall(r"[a-z]+", (p["slug"].replace("-", " ") + " " + p["title"]).lower()) if w not in STOP and len(w) > 2)
+
+def related(p):
+    me = toks(p)
+    sc = sorted(((len(me & toks(o)), o["date"], o) for o in live if o["slug"] != p["slug"]), key=lambda x: (x[0], x[1]), reverse=True)
+    top = [o for n, d, o in sc if n > 0][:3]
+    if not top:
+        return ""
+    li = "".join(f'<li><a href="/blog/{o["slug"]}">{html.escape(o["title"])}</a></li>' for o in top)
+    return f'<h2>Related reading</h2><ul>{li}</ul>'
+
+def service_links(p):
+    k = (p["slug"] + " " + p["title"]).lower()
+    out = []
+    if any(w in k for w in ("bid", "rfp", "proposal", "compliance", "tender")):
+        out += [("/rfp-demo", "See a worked example: the RFP demo"), ("/rfp-match", "Get a free RFP Match Brief")]
+    if any(w in k for w in ("lead", "follow", "reply", "enquir")):
+        out.append(("/lead-response", "Lead response system"))
+    if any(w in k for w in ("onboard", "intake", "client")):
+        out.append(("/client-intake", "Client intake automation"))
+    if any(w in k for w in ("audit", "workflow", "process", "sop", "manual", "automation", "training")):
+        out.append(("/workflow-audit", "Workflow audit"))
+    if not out:
+        out.append(("/services", "Mic3 services"))
+    return '<p>Next step: ' + " &middot; ".join(f'<a href="{u}">{t}</a>' for u, t in out[:3]) + '</p>'
+
 for p in live:
     url = f'{SITE}/blog/{p["slug"]}'
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["desc"],
-          "datePublished": p["date"], "author": {"@type": "Person", "name": "Hillary Lihanda"},
-          "publisher": {"@type": "Organization", "name": "Mic3 Solution Group", "url": SITE}, "mainEntityOfPage": url}
+          "datePublished": p["date"],
+          "dateModified": p["date"], "author": {"@type": "Person", "name": "Hillary Lihanda", "jobTitle": "Founder and CEO", "worksFor": {"@id": SITE + "/#org"}},
+          "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Mic3 Solution Group", "url": SITE}, "mainEntityOfPage": url,
+          "isPartOf": {"@type": "Blog", "name": "Mic3 Solution Group Blog", "url": SITE + "/blog"}}
     extra = '<script type="application/ld+json">' + json.dumps(ld) + '</script>'
     body = "".join(f"<p>{html.escape(x)}</p>" for x in p["body"])
     page = (head(p["title"] + " | Mic3 Solution Group", p["desc"], url, extra) + HEADER +
         f'<article class="post"><h1>{html.escape(p["title"])}</h1>'
         f'<p class="byline">By Hillary Lihanda, Mic3 Solution Group &nbsp;|&nbsp; {nice(p["date"])}</p>'
-        f'{body}{rfp_link(p)}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit">Book an audit</a></p>'
+        f'<p class="lead" data-aiseo-short><strong>In short:</strong> {html.escape(p["desc"])}</p>'
+        f'{body}{rfp_link(p)}{service_links(p)}{related(p)}<p class="postclose">{html.escape(p["close"])} <a href="/book-an-audit">Book an audit</a></p>'
         f'<p><a href="/blog">&larr; All posts</a></p></article>' + FOOTER + '</body></html>')
     open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w").write(page)
 

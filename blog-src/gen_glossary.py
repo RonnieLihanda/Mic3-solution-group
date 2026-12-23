@@ -77,13 +77,13 @@ def build():
     for t in T:
         rel = [("/" + r, "What is " + BY[r]["full"].lower().replace("rfp compliance matrix", "a compliance matrix") if False else BY[r]["full"]) for r in t["rel"]]
         links = rel + [("/rfp-glossary", "RFP glossary")]
-        s = sec("Why it matters", "Why " + t["name"] + " matters.", '<p class="lead">%s</p>' % t["why"])
+        s = sec("Why it matters", "Why it matters.", '<p class="lead">%s</p>' % t["why"])
         s += sec("What to do", "What to do with it.", '<div class="grid">' + cards(t["todo"]) + '</div>', ' class="full"')
         extra = t.get("extra")
         cta_link, cta_label = (extra if extra else ("/rfp-demo", "Watch the RFP demo"))
         hero = '<a class="btn copper" href="%s">%s</a>' % (cta_link, cta_label) if extra else ""
         page(t["slug"] + ".html", "/" + t["slug"],
-            "What Is %s? %s Explained | Mic3 Solution Group" % (art(t["name"]).replace("past performance", "Past Performance"), t["full"]),
+            ("What Is Past Performance? Explained | Mic3 Solution Group" if t["slug"] == "what-is-past-performance" else "What Is %s? %s Explained | Mic3 Solution Group" % (art(t["name"]), t["full"])),
             (t["short"].split(". ")[0] + ".") if len(t["short"].split(". ")[0]) < 158 else t["full"] + " explained in plain English: what it means, why it matters in a bid, and what to do about it.",
             "RFP glossary", "What is %s?" % art(t["name"]), t["full"] + ", explained for small firms that bid.",
             t["short"], s, t["faq"], "Want the process built for you?", "We build a custom system around how you bid, and train your team to run it.", "/rfp-automation", "See RFP and Proposal Automation", links, hero)

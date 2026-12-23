@@ -29,8 +29,18 @@ BLOG = [(None, [
     ("/blog/lead-response-time", "Your leads are cooling", "Lead response"),
     ("/blog", "All articles", "Read the full blog")])]
 
+RESOURCES = [("Free templates", [
+            ("/compliance-matrix-template", "Compliance matrix template", "Free Excel file and guide"),
+            ("/bid-no-bid-checklist", "Bid or no-bid checklist", "Free Excel scorecard")]),
+         ("Compare", [
+            ("/rfp-software-vs-mic3", "RFP software vs Mic3", "A tool, or a system built for you"),
+            ("/chatgpt-for-rfps", "ChatGPT for RFPs", "What it can and cannot do")]),
+         ("Learn", [
+            ("/rfp-glossary", "RFP glossary", "Ten terms in plain English"),
+            ("/rfp-demo", "RFP demo", "Watch the system on a real bid")])]
+
 def header(prefix=""):
     return ('<header><a href="/"><img src="%sassets/logo-black.png" alt="Mic3 Solution Group"></a><nav>' % prefix +
         '<a href="/">Home</a>' + _menu("Services", "/services", SERVICES) +
-        _menu("Case studies", "/case-studies", CASES) + _menu("Blog", "/blog", BLOG) +
+        _menu("Case studies", "/case-studies", CASES) + _menu("Blog", "/blog", BLOG) + _menu("Resources", "/resources", RESOURCES) +
         '<a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="/book-an-audit">Book an audit</a></nav></header>')

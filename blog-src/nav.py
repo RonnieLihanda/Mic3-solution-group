@@ -43,4 +43,4 @@ def header(prefix=""):
     return ('<header><a href="/"><img src="%sassets/logo-black.png" alt="Mic3 Solution Group"></a><nav>' % prefix +
         '<a href="/">Home</a>' + _menu("Services", "/services", SERVICES) +
         _menu("Case studies", "/case-studies", CASES) + _menu("Blog", "/blog", BLOG) + _menu("Resources", "/resources", RESOURCES) +
-        '<a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="/book-an-audit">Book an audit</a></nav></header>')
+        '<a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="/book-an-audit">Book an audit</a></nav></header>')

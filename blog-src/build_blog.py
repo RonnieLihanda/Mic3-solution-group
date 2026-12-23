@@ -57,7 +57,7 @@ def service_links(p):
     k = (p["slug"] + " " + p["title"]).lower()
     out = []
     if any(w in k for w in ("bid", "rfp", "proposal", "compliance", "tender")):
-        out += [("/rfp-demo", "See a worked example: the RFP demo"), ("/rfp-match", "Get a free RFP Match Brief")]
+        out += [("/compliance-matrix-template", "Free compliance matrix template"), ("/rfp-demo", "See a worked example: the RFP demo"), ("/rfp-match", "Get a free RFP Match Brief")]
     if any(w in k for w in ("lead", "follow", "reply", "enquir")):
         out.append(("/lead-response", "Lead response system"))
     if any(w in k for w in ("onboard", "intake", "client")):
@@ -95,7 +95,7 @@ idx = (head("Blog: workflow automation for growing companies | Mic3 Solution Gro
     f'<div class="grid">{cards}</div></section>' + FOOTER + '</body></html>')
 open(os.path.join(ROOT, "blog.html"), "w").write(idx)
 
-pages = ["index.html", "services.html", "workflow-audit.html", "client-intake.html", "lead-response.html", "monthly-support.html", "rfp-automation.html", "rfp-match.html", "rfp-demo.html", "case-studies.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
+pages = ["index.html", "services.html", "workflow-audit.html", "client-intake.html", "lead-response.html", "monthly-support.html", "rfp-automation.html", "rfp-match.html", "rfp-demo.html", "compliance-matrix-template.html", "case-studies.html", "case-study.html", "about.html", "contact.html", "book-an-audit.html", "blog.html"] + [f'blog/{p["slug"]}.html' for p in live]
 sm = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + \
      "".join(f"<url><loc>{SITE}/{'' if u == 'index.html' else u.removesuffix('.html')}</loc></url>" for u in pages if os.path.exists(os.path.join(ROOT, u))) + "</urlset>"
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)

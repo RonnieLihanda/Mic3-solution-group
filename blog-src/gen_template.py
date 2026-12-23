@@ -40,10 +40,18 @@ HOW = [
 def build_xlsx():
     wb = Workbook()
     ink = "1C1C1C"
+    copper = "BD9479"
+    cream = PatternFill("solid", fgColor="F8F7F4")
     thin = Side(style="thin", color="D9D4CE")
     def sheet(ws, rows, blank_rows):
         ws["A1"] = "RFP Compliance Matrix"
-        ws["A1"].font = Font(bold=True, size=16, color=ink)
+        ws["A1"].font = Font(bold=True, size=18, color=copper)
+        for rr in range(1, 7):
+            for cc in range(1, 11):
+                ws.cell(row=rr, column=cc).fill = cream
+        ws.sheet_properties.tabColor = copper
+        ws["A5"] = "Mic3 Solution Group | mic3solutionsgroup.com"
+        ws["A5"].font = Font(italic=True, size=9, color="5B4F47")
         ws["A2"] = "Solicitation:"
         ws["A3"] = "Due date and time:"
         ws["A2"].font = Font(bold=True)
@@ -62,6 +70,7 @@ def build_xlsx():
             cell = ws.cell(row=hr, column=i, value=c)
             cell.font = Font(bold=True, color="FFFFFF")
             cell.fill = PatternFill("solid", fgColor=ink)
+            cell.border = Border(bottom=Side(style="medium", color=copper))
             cell.alignment = Alignment(wrap_text=True, vertical="center")
             ws.column_dimensions[cell.column_letter].width = w
         ws.row_dimensions[hr].height = 32
@@ -97,7 +106,8 @@ def build_xlsx():
     h.column_dimensions["A"].width = 120
     for i, t in enumerate(HOW, 1):
         h.cell(row=i, column=1, value=t).alignment = Alignment(wrap_text=True, vertical="top")
-    h["A1"].font = Font(bold=True, size=14, color=ink)
+    h["A1"].font = Font(bold=True, size=14, color=copper)
+    h.sheet_properties.tabColor = copper
     wb.save("compliance-matrix-template.xlsx")
 
 STEPS = [

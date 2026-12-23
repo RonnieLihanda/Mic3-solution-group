@@ -81,7 +81,7 @@ def build():
     page("pricing.html", "/pricing", "Pricing: Automation and RFP Response Packages | Mic3 Solution Group",
         "Fixed-price automation and RFP response packages. Workflow audit from USD 200 (KES 25,000), builds from USD 800, Kenya starter KES 60,000.",
         "Pricing", "Clear packages. Fixed prices.", "Start with a small audit. Build only what is worth building.",
-        "Mic3 packages start with a workflow audit from USD 200 (KES 25,000), credited against your build if you sign within 30 days. Builds are fixed price from USD 800 (KES 100,000), and the Kenya starter is KES 60,000. Training is included.",
+        "you know the price before we start, and you only commit to the next step. Most clients begin with a small audit that shows what is worth building. If you go ahead, the audit fee comes off the build, and your team is trained to run it.",
         ladder + pk + inc + cmp_, faq, "Not sure where to start?", "Book a workflow audit, or ask for a free RFP Match Brief first.", "/book-an-audit", "Book an audit",
         [("/services", "All services"), ("/rfp-demo", "Watch the RFP demo"), ("/case-study", "Case study")])
 

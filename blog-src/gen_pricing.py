@@ -85,6 +85,13 @@ def build():
         ladder + pk + inc + cmp_, faq, "Not sure where to start?", "Book a workflow audit, or ask for a free RFP Match Brief first.", "/book-an-audit", "Book an audit",
         [("/services", "All services"), ("/rfp-demo", "Watch the RFP demo"), ("/case-study", "Case study")])
 
+def strip_short():
+    import re
+    h = open("pricing.html").read()
+    h = re.sub(r'<section><p class="lead" data-aiseo-short>.*?</p></section>', "", h, flags=re.S)
+    open("pricing.html", "w").write(h)
+
 if __name__ == "__main__":
     build()
+    strip_short()
     print("pricing.html written")
